@@ -1,6 +1,6 @@
 package aoc
 
-type Solver func(input string) (string, error)
+type Solver func(input string, logger *Logger) (string, error)
 
 type Puzzle struct {
 	Day   int
