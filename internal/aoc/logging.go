@@ -6,22 +6,27 @@ import (
 	"log"
 	"os"
 	"path/filepath"
+
+	"gopkg.in/natefinch/lumberjack.v2"
 )
 
 type Logger struct {
 	file    *log.Logger
 	console *log.Logger
 	debug   bool
-	fileObj *os.File
+	fileObj io.Closer
 }
 
 func NewLogger(path string, debug bool, console io.Writer) (*Logger, error) {
 	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
 		return nil, fmt.Errorf("create log directory: %w", err)
 	}
-	file, err := os.OpenFile(path, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o644)
-	if err != nil {
-		return nil, fmt.Errorf("open log file %q: %w", path, err)
+	file := &lumberjack.Logger{
+		Filename:   path,
+		MaxSize:    10,
+		MaxBackups: 3,
+		MaxAge:     30,
+		Compress:   true,
 	}
 
 	return &Logger{
