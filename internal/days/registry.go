@@ -11,7 +11,7 @@ import (
 
 func All() []aoc.Puzzle {
 	puzzles := []aoc.Puzzle{
-		{Day: 1, Part: 1, Name: "Day 01 / Part 1", Solve: day01.Part1},
+		{Day: 1, Part: 1, Name: "Day 01 / Part 1", Solve: day01.Part1, Expected: day01.Part1Want, HasExpected: true},
 		{Day: 1, Part: 2, Name: "Day 01 / Part 2", Solve: day01.Part2},
 		{Day: 2, Part: 1, Name: "Day 02 / Part 1", Solve: day02.Part1},
 		{Day: 2, Part: 2, Name: "Day 02 / Part 2", Solve: day02.Part2},

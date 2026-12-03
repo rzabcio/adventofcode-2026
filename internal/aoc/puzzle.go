@@ -1,10 +1,12 @@
 package aoc
 
-type Solver func(input string, logger *Logger) (string, error)
+type Solver func(input string, logger *Logger) (int64, error)
 
 type Puzzle struct {
-	Day   int
-	Part  int
-	Name  string
-	Solve Solver
+	Day         int
+	Part        int
+	Name        string
+	Solve       Solver
+	Expected    int64
+	HasExpected bool
 }
