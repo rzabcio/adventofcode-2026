@@ -69,7 +69,7 @@ shown. Log files rotate after 10 MB, keeping three compressed backups for up to
 
 ```text
 main.go                   CLI entrypoint
-internal/aoc/              Input, puzzle, and logging framework
+internal/core/             Input, puzzle, and logging framework
 internal/days/registry.go  Day/part registry
 internal/days/dayXX/       Independent day solutions
 data/dayXX.txt             Final input
@@ -90,14 +90,14 @@ logs/aoc.log               Application log
    ```go
    package day04
 
-   import "github.com/rzabcio/adventofcode-2026/internal/aoc"
+   import "github.com/rzabcio/adventofcode-2026/internal/core"
 
-   func Part1(input string, logger *aoc.Logger) (int64, error) {
+   func Part1(input string, logger *core.Logger) (int64, error) {
        // Solve part 1.
        return 0, nil
    }
 
-   func Part2(input string, logger *aoc.Logger) (int64, error) {
+   func Part2(input string, logger *core.Logger) (int64, error) {
        // Solve part 2.
        return 0, nil
    }

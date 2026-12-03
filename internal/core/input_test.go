@@ -1,4 +1,4 @@
-package aoc
+package core
 
 import (
 	"os"

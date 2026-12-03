@@ -1,4 +1,4 @@
-package aoc
+package core
 
 type Solver func(input string, logger *Logger) (int64, error)
 

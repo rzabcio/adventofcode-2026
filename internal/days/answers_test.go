@@ -7,7 +7,7 @@ import (
 	"runtime"
 	"testing"
 
-	"github.com/rzabcio/adventofcode-2026/internal/aoc"
+	"github.com/rzabcio/adventofcode-2026/internal/core"
 )
 
 func TestRegisteredFinalAnswers(t *testing.T) {
@@ -19,14 +19,14 @@ func TestRegisteredFinalAnswers(t *testing.T) {
 		}
 		puzzle := puzzle
 		t.Run(puzzle.Name, func(t *testing.T) {
-			input, err := aoc.LoadInput(aoc.InputRequest{
+			input, err := core.LoadInput(core.InputRequest{
 				Day:          puzzle.Day,
 				OverridePath: filepath.Join(repositoryRoot, "data", fmt.Sprintf("day%02d.txt", puzzle.Day)),
 			})
 			if err != nil {
 				t.Fatal(err)
 			}
-			logger, err := aoc.NewLogger(t.TempDir()+"/test.log", false, io.Discard)
+			logger, err := core.NewLogger(t.TempDir()+"/test.log", false, io.Discard)
 			if err != nil {
 				t.Fatal(err)
 			}

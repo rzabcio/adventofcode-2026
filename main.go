@@ -7,7 +7,7 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/rzabcio/adventofcode-2026/internal/aoc"
+	"github.com/rzabcio/adventofcode-2026/internal/core"
 	"github.com/rzabcio/adventofcode-2026/internal/days"
 )
 
@@ -48,7 +48,7 @@ func run(args []string, stdout, stderr *os.File) error {
 		return fmt.Errorf("no solution registered for day %02d part %d", day, part)
 	}
 
-	logger, err := aoc.NewLogger("logs/aoc.log", debug, stderr)
+	logger, err := core.NewLogger("logs/aoc.log", debug, stderr)
 	if err != nil {
 		return err
 	}
@@ -56,7 +56,7 @@ func run(args []string, stdout, stderr *os.File) error {
 
 	logger.Info(fmt.Sprintf("Starting day %02d part %d with input %q", day, part, inputName(suffix)))
 	start := time.Now()
-	text, err := aoc.LoadInput(aoc.InputRequest{
+	text, err := core.LoadInput(core.InputRequest{
 		Day:          day,
 		Suffix:       suffix,
 		OverridePath: inputPath,
@@ -95,7 +95,7 @@ func parseRunArgs(args []string) (day, part int, suffix, inputPath string, debug
 				return 0, 0, "", "", false, errors.New("--input requires a suffix")
 			}
 			suffix = args[i+1]
-			if err := aoc.ValidateSuffix(suffix); err != nil {
+			if err := core.ValidateSuffix(suffix); err != nil {
 				return 0, 0, "", "", false, err
 			}
 			i++

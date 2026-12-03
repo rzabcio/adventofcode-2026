@@ -1,7 +1,7 @@
 .PHONY: next-day fmt test lint-check check clean
 
 GO_FILES := $(shell find . -name '*.go' -not -path './.git/*')
-GO_TEST_PACKAGES := . ./internal/aoc ./internal/days
+GO_TEST_PACKAGES := . ./internal/core ./internal/days
 
 next-day:
 	@last=$$(find internal/days -mindepth 1 -maxdepth 1 -type d -name 'day[0-9][0-9]' -printf '%f\n' | sed 's/day//' | sort -n | tail -1); \
@@ -15,17 +15,17 @@ next-day:
 	printf '%s\n' \
 		'package day'"$$day" \
 		'' \
-		'import "github.com/rzabcio/adventofcode-2026/internal/aoc"' \
+		'import "github.com/rzabcio/adventofcode-2026/internal/core"' \
 		'' \
-		'func Part1(input string, logger *aoc.Logger) (int64, error) {' \
+		'func Part1(input string, logger *core.Logger) (int64, error) {' \
 		'	return 0, nil' \
 		'}' \
 		'' \
-		'func Part2(input string, logger *aoc.Logger) (int64, error) {' \
+		'func Part2(input string, logger *core.Logger) (int64, error) {' \
 		'	return 0, nil' \
 		'}' > "$$dir/day$$day.go"; \
 	sed -i '/^import (/a\\	"github.com/rzabcio/adventofcode-2026/internal/days/day'"$$day"'"' internal/days/registry.go; \
-	sed -i '/puzzles := \[\]aoc.Puzzle{/a\\		{Day: '"$$next"', Part: 1, Name: "Day '"$$day"' / Part 1", Solve: day'"$$day"'.Part1},\n		{Day: '"$$next"', Part: 2, Name: "Day '"$$day"' / Part 2", Solve: day'"$$day"'.Part2},' internal/days/registry.go; \
+	sed -i '/puzzles := \[\]core.Puzzle{/a\\		{Day: '"$$next"', Part: 1, Name: "Day '"$$day"' / Part 1", Solve: day'"$$day"'.Part1},\n		{Day: '"$$next"', Part: 2, Name: "Day '"$$day"' / Part 2", Solve: day'"$$day"'.Part2},' internal/days/registry.go; \
 	printf '# Add the test input for Day %s here.\n' "$$day" > "data/day$$day.test.txt"; \
 	printf '# Add your final input for Day %s here.\n' "$$day" > "data/day$$day.txt"; \
 	gofmt -w "$$dir/day$$day.go" internal/days/registry.go; \
