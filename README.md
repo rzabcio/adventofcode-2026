@@ -71,7 +71,7 @@ shown. Log files rotate after 10 MB, keeping three compressed backups for up to
 
 ```text
 main.go                   CLI entrypoint
-internal/core/             Input, puzzle, and logging framework
+internal/core/            Input, puzzle, and logging framework
 internal/days/registry.go  Day/part registry
 internal/days/dayXX/       Independent day solutions
 data/dayXX.txt             Final input
@@ -81,18 +81,46 @@ logs/aoc.log               Application log
 
 ## Adding a new day
 
-1. Create a package for the day:
+### Automatic (recommended)
+
+```bash
+make next-day
+```
+
+This finds the next missing `dayXX` directory and creates:
+
+```text
+internal/days/dayXX/dayXX.go
+data/dayXX.txt
+data/dayXX.test.txt
+```
+
+It also adds both solver registrations to `internal/days/registry.go`, including
+`Part1Want`, `Part2Want`, and `HasExpected: true`.
+
+Replace the generated wanted values, then implement both parts using the shared
+solver signature.
+
+### Manual
+
+1. Create the package:
 
    ```text
    internal/days/day04/day04.go
    ```
 
-2. Implement both parts using the shared solver signature:
+2. Add the package comment, wanted values, and both solver functions:
 
    ```go
+   // Package day04 solves Advent of Code 2026 Day 04.
    package day04
 
    import "github.com/rzabcio/adventofcode-2026/internal/core"
+
+   const (
+       Part1Want int64 = 123
+       Part2Want int64 = 456
+   )
 
    func Part1(input string, logger *core.Logger) (int64, error) {
        // Solve part 1.
@@ -105,41 +133,36 @@ logs/aoc.log               Application log
    }
    ```
 
-3. Register both parts in `internal/days/registry.go`:
+3. Import the package in `internal/days/registry.go`:
 
    ```go
    import "github.com/rzabcio/adventofcode-2026/internal/days/day04"
    ```
 
-   Then add:
+4. Register both parts with their wanted values:
 
    ```go
-   {Day: 4, Part: 1, Name: "Day 04 / Part 1", Solve: day04.Part1},
-   {Day: 4, Part: 2, Name: "Day 04 / Part 2", Solve: day04.Part2},
+   { Day: 4, Part: 1, Name: "Day 04 / Part 1", Solve: day04.Part1, Expected: day04.Part1Want, HasExpected: true, },
+   { Day: 4, Part: 2, Name: "Day 04 / Part 2", Solve: day04.Part2, Expected: day04.Part2Want, HasExpected: true, },
    ```
 
-4. Add the corresponding inputs:
+5. Add the inputs (there could be more tests, but this one is required):
 
    ```text
    data/day04.txt
    data/day04.test.txt
    ```
 
-5. Run and verify:
+6. Format and verify:
 
    ```bash
-   gofmt -w internal/days/day04/day04.go internal/days/registry.go
-   go test ./...
+   make fmt
+   make test
+   make check
    go run . list
    go run . 4 1 --input test
    ```
 
-Expected final answers are registered once beside their solver:
-
-```go
-const Part1Want int64 = 186276
-```
-
-Register that constant in `internal/days/registry.go` with `HasExpected: true`.
 The shared `TestRegisteredFinalAnswers` test automatically loads the final
-input, runs every registered answer, and compares the numeric result.
+input for every registry entry with `HasExpected: true`, runs the solver, and
+compares its numeric result with the registered wanted value.
