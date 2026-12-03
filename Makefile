@@ -13,19 +13,26 @@ next-day:
 	if [ -e "$$dir" ]; then echo "$$dir already exists"; exit 1; fi; \
 	mkdir -p "$$dir"; \
 	printf '%s\n' \
+		'// Package day'"$$day"' solves Advent of Code 2026 Day '"$$day"'.' \
 		'package day'"$$day" \
 		'' \
 		'import "github.com/rzabcio/adventofcode-2026/internal/core"' \
+		'import "errors"' \
+		'' \
+		'const (' \
+		'	Part1Want int64 = 0 // TODO: replace with the expected final answer' \
+		'	Part2Want int64 = 0 // TODO: replace with the expected final answer' \
+		')' \
 		'' \
 		'func Part1(input string, logger *core.Logger) (int64, error) {' \
-		'	return 0, nil' \
+		'	return 0, errors.New("not implemented")' \
 		'}' \
 		'' \
 		'func Part2(input string, logger *core.Logger) (int64, error) {' \
-		'	return 0, nil' \
+		'	return 0, errors.New("not implemented")' \
 		'}' > "$$dir/day$$day.go"; \
 	sed -i '/^import (/a\\	"github.com/rzabcio/adventofcode-2026/internal/days/day'"$$day"'"' internal/days/registry.go; \
-	sed -i '/puzzles := \[\]core.Puzzle{/a\\		{Day: '"$$next"', Part: 1, Name: "Day '"$$day"' / Part 1", Solve: day'"$$day"'.Part1},\n		{Day: '"$$next"', Part: 2, Name: "Day '"$$day"' / Part 2", Solve: day'"$$day"'.Part2},' internal/days/registry.go; \
+	sed -i '/puzzles := \[\]core.Puzzle{/a\\		{Day: '"$$next"', Part: 1, Name: "Day '"$$day"' / Part 1", Solve: day'"$$day"'.Part1, Expected: day'"$$day"'.Part1Want, HasExpected: true},\n		{Day: '"$$next"', Part: 2, Name: "Day '"$$day"' / Part 2", Solve: day'"$$day"'.Part2, Expected: day'"$$day"'.Part2Want, HasExpected: true},' internal/days/registry.go; \
 	printf '# Add the test input for Day %s here.\n' "$$day" > "data/day$$day.test.txt"; \
 	printf '# Add your final input for Day %s here.\n' "$$day" > "data/day$$day.txt"; \
 	gofmt -w "$$dir/day$$day.go" internal/days/registry.go; \

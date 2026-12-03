@@ -50,8 +50,10 @@ make check
 make clean
 ```
 
-`make next-day` scaffolds the next day package, registers both parts, and
-creates its final and test input files.
+`make next-day` scaffolds the next day package, registers both parts with
+placeholder wanted values, and creates its final and test input files. Replace
+the generated `Part1Want` and `Part2Want` values before implementing the
+solutions.
 
 Show logs in the console:
 
