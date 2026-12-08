@@ -55,6 +55,10 @@ placeholder wanted values, and creates its final and test input files. Replace
 the generated `Part1Want` and `Part2Want` values before implementing the
 solutions.
 
+`core.LoadInput` returns the raw input as `[]byte`. Common formats can be parsed
+with `core.ParseInts` for a flat `[]int` or `core.ParseIntLines` for a
+line-based `[][]int`.
+
 Show logs in the console:
 
 ```bash
@@ -122,12 +126,12 @@ solver signature.
        Part2Want int64 = 456
    )
 
-   func Part1(input string, logger *core.Logger) (int64, error) {
+   func Part1(input []byte, logger *core.Logger) (int64, error) {
        // Solve part 1.
        return 0, nil
    }
 
-   func Part2(input string, logger *core.Logger) (int64, error) {
+   func Part2(input []byte, logger *core.Logger) (int64, error) {
        // Solve part 2.
        return 0, nil
    }

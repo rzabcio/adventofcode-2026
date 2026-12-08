@@ -1,6 +1,6 @@
 package core
 
-type Solver func(input string, logger *Logger) (int64, error)
+type Solver func(input []byte, logger *Logger) (int64, error)
 
 type Puzzle struct {
 	Day         int

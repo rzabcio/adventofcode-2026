@@ -24,11 +24,11 @@ next-day:
 		'	Part2Want int64 = 0 // TODO: replace with the expected final answer' \
 		')' \
 		'' \
-		'func Part1(input string, logger *core.Logger) (int64, error) {' \
+		'func Part1(input []byte, logger *core.Logger) (int64, error) {' \
 		'	return 0, errors.New("not implemented")' \
 		'}' \
 		'' \
-		'func Part2(input string, logger *core.Logger) (int64, error) {' \
+		'func Part2(input []byte, logger *core.Logger) (int64, error) {' \
 		'	return 0, errors.New("not implemented")' \
 		'}' > "$$dir/day$$day.go"; \
 	sed -i '/^import (/a\\	"github.com/rzabcio/adventofcode-2026/internal/days/day'"$$day"'"' internal/days/registry.go; \

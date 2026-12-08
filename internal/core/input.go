@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 )
 
@@ -29,16 +30,16 @@ func ValidateSuffix(suffix string) error {
 	return nil
 }
 
-func LoadInput(request InputRequest) (string, error) {
+func LoadInput(request InputRequest) ([]byte, error) {
 	if request.Day < 1 {
-		return "", errors.New("day must be positive")
+		return nil, errors.New("day must be positive")
 	}
 	if request.OverridePath != "" {
 		return read(request.OverridePath)
 	}
 
 	if err := ValidateSuffix(request.Suffix); err != nil {
-		return "", err
+		return nil, err
 	}
 
 	var filename string
@@ -50,10 +51,48 @@ func LoadInput(request InputRequest) (string, error) {
 	return read(filepath.Join("data", filename))
 }
 
-func read(path string) (string, error) {
+func LoadInts(request InputRequest) ([]int64, error) {
+	input, err := LoadInput(request)
+	if err != nil {
+		return nil, err
+	}
+	return ParseInts(input)
+}
+
+func ParseInts(input []byte) ([]int64, error) {
+	fields := strings.Fields(string(input))
+	values := make([]int64, 0, len(fields))
+	for index, field := range fields {
+		value, err := strconv.Atoi(field)
+		if err != nil {
+			return nil, fmt.Errorf("parse integer %d %q: %w", index+1, field, err)
+		}
+		values = append(values, int64(value))
+	}
+	return values, nil
+}
+
+func ParseIntLines(input []byte) ([][]int64, error) {
+	lines := strings.Split(string(input), "\n")
+	values := make([][]int64, 0, len(lines))
+	for lineNumber, line := range lines {
+		line = strings.TrimSpace(line)
+		if line == "" {
+			continue
+		}
+		lineValues, err := ParseInts([]byte(line))
+		if err != nil {
+			return nil, fmt.Errorf("parse integer line %d: %w", lineNumber+1, err)
+		}
+		values = append(values, lineValues)
+	}
+	return values, nil
+}
+
+func read(path string) ([]byte, error) {
 	data, err := os.ReadFile(path)
 	if err != nil {
-		return "", fmt.Errorf("read input %q: %w", path, err)
+		return nil, fmt.Errorf("read input %q: %w", path, err)
 	}
-	return strings.TrimRight(string(data), "\r\n"), nil
+	return data, nil
 }
