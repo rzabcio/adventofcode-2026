@@ -1,8 +1,6 @@
 package day01
 
 import (
-	"errors"
-
 	"github.com/rzabcio/adventofcode-2026/internal/core"
 )
 
@@ -40,5 +38,29 @@ func Part1(input []byte) (int64, error) {
 const Part2Want int64 = 0
 
 func Part2(input []byte) (int64, error) {
-	return 0, errors.New("not implemented")
+	containers, error := core.ParseInts(input)
+	if error != nil {
+		return 0, error
+	}
+
+	containerCounters := make(map[int64]int)
+	for _, c := range containers {
+		containerCounters[c]++
+	}
+
+	// find three lowest common containers
+	result := int64(1)
+	for range 3 {
+		var lowestCommon int64
+		lowestCommonCount := int(^uint(0) >> 1) // max int
+		for c, count := range containerCounters {
+			if count < lowestCommonCount {
+				lowestCommon = c
+				lowestCommonCount = count
+			}
+		}
+		result *= lowestCommon
+		delete(containerCounters, lowestCommon)
+	}
+	return result, nil
 }
