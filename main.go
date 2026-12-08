@@ -3,6 +3,7 @@ package main
 import (
 	"errors"
 	"fmt"
+	"io"
 	"os"
 	"strconv"
 	"time"
@@ -18,7 +19,7 @@ func main() {
 	}
 }
 
-func run(args []string, stdout, stderr *os.File) error {
+func run(args []string, stdout, stderr io.Writer) error {
 	if len(args) == 0 || args[0] == "help" {
 		printUsage(stdout)
 		return nil
@@ -66,7 +67,7 @@ func run(args []string, stdout, stderr *os.File) error {
 		return err
 	}
 
-	answer, err := puzzle.Solve(text, logger)
+	answer, err := puzzle.Solve(text)
 	if err != nil {
 		logger.Error(fmt.Sprintf("Puzzle failed after %s: %v", time.Since(start), err))
 		return fmt.Errorf("day %02d part %d: %w", day, part, err)
@@ -127,7 +128,7 @@ func parseRunArgs(args []string) (day, part int, suffix, inputPath string, debug
 	return day, part, suffix, inputPath, debug, nil
 }
 
-func printUsage(stdout *os.File) {
+func printUsage(stdout io.Writer) {
 	fmt.Fprintln(stdout, `Advent of Code 2026
 
 Usage:

@@ -2,7 +2,6 @@ package days
 
 import (
 	"fmt"
-	"io"
 	"path/filepath"
 	"runtime"
 	"testing"
@@ -14,7 +13,7 @@ func TestRegisteredFinalAnswers(t *testing.T) {
 	_, currentFile, _, _ := runtime.Caller(0)
 	repositoryRoot := filepath.Join(filepath.Dir(currentFile), "../..")
 	for _, puzzle := range All() {
-		if !puzzle.HasExpected {
+		if puzzle.Expected == nil {
 			continue
 		}
 		puzzle := puzzle
@@ -26,18 +25,12 @@ func TestRegisteredFinalAnswers(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			logger, err := core.NewLogger(t.TempDir()+"/test.log", false, io.Discard)
+			got, err := puzzle.Solve(input)
 			if err != nil {
 				t.Fatal(err)
 			}
-			defer logger.Close()
-
-			got, err := puzzle.Solve(input, logger)
-			if err != nil {
-				t.Fatal(err)
-			}
-			if got != puzzle.Expected {
-				t.Fatalf("answer = %d, want %d", got, puzzle.Expected)
+			if got != *puzzle.Expected {
+				t.Fatalf("answer = %d, want %d", got, *puzzle.Expected)
 			}
 		})
 	}

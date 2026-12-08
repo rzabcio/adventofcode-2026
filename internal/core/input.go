@@ -1,6 +1,7 @@
 package core
 
 import (
+	"bytes"
 	"errors"
 	"fmt"
 	"os"
@@ -60,10 +61,10 @@ func LoadInts(request InputRequest) ([]int64, error) {
 }
 
 func ParseInts(input []byte) ([]int64, error) {
-	fields := strings.Fields(string(input))
+	fields := bytes.Fields(input)
 	values := make([]int64, 0, len(fields))
 	for index, field := range fields {
-		value, err := strconv.Atoi(field)
+		value, err := strconv.ParseInt(string(field), 10, 64)
 		if err != nil {
 			return nil, fmt.Errorf("parse integer %d %q: %w", index+1, field, err)
 		}

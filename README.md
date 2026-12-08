@@ -100,7 +100,8 @@ data/dayXX.test.txt
 ```
 
 It also adds both solver registrations to `internal/days/registry.go`, including
-`Part1Want`, `Part2Want`, and `HasExpected: true`.
+the placeholder wanted values. Add an `Expected` value to the registry after
+implementing each part.
 
 Replace the generated wanted values, then implement both parts using the shared
 solver signature.
@@ -119,19 +120,17 @@ solver signature.
    // Package day04 solves Advent of Code 2026 Day 04.
    package day04
 
-   import "github.com/rzabcio/adventofcode-2026/internal/core"
-
    const (
        Part1Want int64 = 123
        Part2Want int64 = 456
    )
 
-   func Part1(input []byte, logger *core.Logger) (int64, error) {
+   func Part1(input []byte) (int64, error) {
        // Solve part 1.
        return 0, nil
    }
 
-   func Part2(input []byte, logger *core.Logger) (int64, error) {
+   func Part2(input []byte) (int64, error) {
        // Solve part 2.
        return 0, nil
    }
@@ -146,8 +145,8 @@ solver signature.
 4. Register both parts with their wanted values:
 
    ```go
-   { Day: 4, Part: 1, Name: "Day 04 / Part 1", Solve: day04.Part1, Expected: day04.Part1Want, HasExpected: true, },
-   { Day: 4, Part: 2, Name: "Day 04 / Part 2", Solve: day04.Part2, Expected: day04.Part2Want, HasExpected: true, },
+   { Day: 4, Part: 1, Name: "Day 04 / Part 1", Solve: day04.Part1, Expected: expected(day04.Part1Want), },
+   { Day: 4, Part: 2, Name: "Day 04 / Part 2", Solve: day04.Part2, },
    ```
 
 5. Add the inputs (there could be more tests, but this one is required):
@@ -168,5 +167,5 @@ solver signature.
    ```
 
 The shared `TestRegisteredFinalAnswers` test automatically loads the final
-input for every registry entry with `HasExpected: true`, runs the solver, and
+input for every registry entry with a non-nil `Expected`, runs the solver, and
 compares its numeric result with the registered wanted value.

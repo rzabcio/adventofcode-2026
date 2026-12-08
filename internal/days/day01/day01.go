@@ -2,14 +2,13 @@ package day01
 
 import (
 	"errors"
-	"fmt"
 
 	"github.com/rzabcio/adventofcode-2026/internal/core"
 )
 
 const Part1Want int64 = 186276
 
-func Part1(input []byte, logger *core.Logger) (int64, error) {
+func Part1(input []byte) (int64, error) {
 	containers, error := core.ParseInts(input)
 	if error != nil {
 		return 0, error
@@ -32,7 +31,6 @@ func Part1(input []byte, logger *core.Logger) (int64, error) {
 			}
 		}
 		result *= mostCommon
-		logger.Debug(fmt.Sprintf("Most common container: %d (%d times)", mostCommon, mostCommonCount))
 		delete(containerCounters, mostCommon)
 	}
 
@@ -41,6 +39,6 @@ func Part1(input []byte, logger *core.Logger) (int64, error) {
 
 const Part2Want int64 = 0
 
-func Part2(input []byte, logger *core.Logger) (int64, error) {
+func Part2(input []byte) (int64, error) {
 	return 0, errors.New("not implemented")
 }
